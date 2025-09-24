@@ -17,7 +17,10 @@ if (process.env.DATABASE_URL.includes('neon.tech')) {
   // Use node-postgres for non-Neon databases (works in dev and production)
   const { Pool: PgPool } = require('pg')
   const { drizzle: pgDrizzle } = require('drizzle-orm/node-postgres')
-  const pgPool = new PgPool({ connectionString: process.env.DATABASE_URL })
+  const pgPool = new PgPool({ 
+    connectionString: process.env.DATABASE_URL,
+    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false // Allow self-signed certs for Aiven
+  })
   db = pgDrizzle(pgPool, { schema })
 }
 
