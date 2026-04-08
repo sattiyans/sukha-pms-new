@@ -37,6 +37,14 @@
       "namedRegex": "^/api/billings/(?<nxtPid>[^/]+?)/mark\\-paid(?:/)?$"
     },
     {
+      "page": "/api/billings/[id]/receipt",
+      "regex": "^/api/billings/([^/]+?)/receipt(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/billings/(?<nxtPid>[^/]+?)/receipt(?:/)?$"
+    },
+    {
       "page": "/api/billings/[id]/send-reminder",
       "regex": "^/api/billings/([^/]+?)/send\\-reminder(?:/)?$",
       "routeKeys": {
@@ -116,6 +124,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/rooms/(?<nxtPid>[^/]+?)/occupancy(?:/)?$"
+    },
+    {
+      "page": "/api/users/[id]",
+      "regex": "^/api/users/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/visitors/[id]",
@@ -274,6 +290,12 @@
       "regex": "^/api/settings(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/settings(?:/)?$"
+    },
+    {
+      "page": "/api/settings/file-storage",
+      "regex": "^/api/settings/file\\-storage(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/settings/file\\-storage(?:/)?$"
     },
     {
       "page": "/api/settings/wabot-credentials",
